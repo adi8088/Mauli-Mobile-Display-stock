@@ -1,0 +1,16 @@
+workflows:
+  mauli-android:
+    name: Mauli Mobile Display Stock
+    max_build_duration: 60
+    environment:
+      java: 17
+    scripts:
+      - name: Extract Android project
+        script: |
+          unzip -o DISPLAY_STOCK_PRO_ANDROID_PROJECT_FIXED.zip
+      - name: Build Android debug APK
+        script: |
+          cd DISPLAY_STOCK_PRO_ANDROID
+          gradle --no-daemon --stacktrace assembleDebug
+    artifacts:
+      - DISPLAY_STOCK_PRO_ANDROID/app/build/outputs/apk/debug/*.apk
